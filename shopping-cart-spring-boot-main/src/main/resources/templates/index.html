@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{base::layout(~{::section})}">
+<head>
+	<!-- <link rel="stylesheet" type="text/css" href="style.css"> -->
+
+<meta charset="ISO-8859-1">
+ 
+
+<title>Insert title here</title>
+</head>
+<body>
+	<section>
+		<!-- Start Slider  -->
+		
+		  
+
+		<div id="carouselExample" class="carousel slide" data-bs-ride="carousel">
+
+			<div class="carousel-inner">
+				<div class="carousel-item active">
+					<img src="img/images/bgmain.jpg" class="d-block w-100" alt="..."
+						height="450px">
+						<div class="carousel-caption-custom">
+							<!-- <p>Welcome to Our Bakery!</p> -->
+							<h1>Welcome to Our Bakery!</h1>
+							  <h2>Rise & Shine Bakery</h2>
+							  
+							</div>
+				</div>
+				<div class="carousel-item">
+					<img src="img/category_img/Bread&Roll.jpg" class="d-block w-100" alt="..."
+						height="450px">
+						<div class="carousel-caption-custom">
+							<!-- <p>Welcome to Our Bakery!</p> -->
+							<h1>Welcome to Our Bakery!</h1>
+						  <h2>Rise & Shine Bakery</h2>
+						  
+						</div>
+				</div>
+				<div class="carousel-item">
+					<img src="img/category_img/bgmain111.jpeg" class="d-block w-100" alt="..."
+						height="450px">
+						<div class="carousel-caption-custom">
+							<h1>Welcome to Our Bakery!</h1>
+						  <h2>Rise & Shine Bakery</h2>
+						  
+						</div>
+				</div>
+			</div>
+			<button class="carousel-control-prev" type="button"
+				data-bs-target="#carouselExample" data-bs-slide="prev">
+				<span class="carousel-control-prev-icon" aria-hidden="true"></span>
+				<span class="visually-hidden">Previous</span>
+			</button>
+			<button class="carousel-control-next" type="button"
+				data-bs-target="#carouselExample" data-bs-slide="next">
+				<span class="carousel-control-next-icon" aria-hidden="true"></span>
+				<span class="visually-hidden">Next</span>
+			</button>
+		</div>
+
+		<!-- End Slider  -->
+
+		<!-- Start Latest Product Module -->
+
+
+		<div class="container-fluid bg-light p-3">
+			<div class="row">
+				<p class="text-center fs-4">Latest Product</p>
+
+				<div class="col-md-3" th:each="p:${products}">
+					<div class="card shadow-sm p-3 mb-5 bg-body-tertiary rounded">
+						<div class="card-body text-center">
+							<img alt="" th:src="@{'img/product_img/'+${p.image}}" class="" width="65%"
+								height="140px">
+							<p class="text-center"><a th:href="@{'/product/'+${p.id}}" class="text-decoration-none">[[${p.title}]]</a></p>
+						</div>
+					</div>
+				</div>
+
+
+			</div>
+			</div>
+		</div>
+<!-- End Latest Product Module -->
+
+
+		<!--< Start Category Module -->
+		<div class="container">
+			<div class="row">
+				<p class="text-center fs-4">Category</p>
+				<div class="col-md-2" th:each="c:${category}">
+					<div
+						class="card rounded-circle shadow-sm p-3 mb-5 bg-body-tertiary rounded ">
+						<div class="card-body text-center">
+							<img th:src="@{'img/category_img/'+${c.imageName}}" width="65%" height="140px"><br>
+							<a th:href="@{'/products?category='+${c.name}}" class="text-decoration-none">[[${c.name}]]</a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+		<!-- End Category Module -->
+
+
+		
+		
+	</section>
+<!-- </body>
+<style>
+	.carousel-item {
+	  position: relative;
+	  height: 450px;
+	}
+  
+	.carousel-item img {
+	  width: 100%;
+	  height: 100%;
+	  object-fit: cover;
+	}
+  
+	.carousel-caption-custom {
+	  position: absolute;
+	  top: 50%;
+	  left: 50%;
+	  transform: translate(-50%, -50%);
+	  text-align: center;
+	  color: #fff;
+	  text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);
+	  z-index: 10; /* Ensures it appears on top of images */
+	}
+  
+	.carousel-caption-custom h2 {
+	  font-size: 3rem;
+	  margin: 0;
+	}
+  
+	.carousel-caption-custom p {
+	  font-size: 1.5rem;
+	}
+	.carousel-inner {
+    position: relative;
+  }
+  </style> -->
+</html>
